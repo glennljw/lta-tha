@@ -1,0 +1,427 @@
+{
+  "_notes": "Fictional sample data for the LTA RDG pre-interview task. Times are Asia/Singapore (UTC+08:00). Statuses: OPEN, ASSIGNED, IN_PROGRESS, RESOLVED, CLOSED. Allowed changes: OPEN to ASSIGNED, ASSIGNED to IN_PROGRESS, IN_PROGRESS to RESOLVED, RESOLVED to CLOSED, RESOLVED to IN_PROGRESS (reopen), OPEN to CLOSED (reason required). 'history' lists past status changes; candidates may model it differently.",
+  "line": {
+    "code": "EXL",
+    "name": "Example Line"
+  },
+  "stations": [
+    {
+      "code": "CTY",
+      "name": "City Hall Interchange"
+    },
+    {
+      "code": "RVP",
+      "name": "River Point"
+    },
+    {
+      "code": "MKT",
+      "name": "Market Street"
+    },
+    {
+      "code": "GDN",
+      "name": "Garden Rise"
+    },
+    {
+      "code": "HLV",
+      "name": "Hillview Park"
+    },
+    {
+      "code": "TCH",
+      "name": "Tech Hub"
+    },
+    {
+      "code": "LKS",
+      "name": "Lakeside"
+    },
+    {
+      "code": "DPT",
+      "name": "Depot Junction"
+    },
+    {
+      "code": "WFD",
+      "name": "Westfield"
+    },
+    {
+      "code": "HBR",
+      "name": "Harbourfront East"
+    }
+  ],
+  "assetTypes": [
+    "LIFT",
+    "ESCALATOR",
+    "PLATFORM_SCREEN_DOOR",
+    "TICKET_GATE",
+    "POINT_MACHINE",
+    "TRACK_CIRCUIT",
+    "CCTV",
+    "TRACTION_POWER",
+    "PUBLIC_ADDRESS"
+  ],
+  "severities": [
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "assets": [
+    {
+      "id": "LFT-CTY-01",
+      "type": "LIFT",
+      "station": "CTY",
+      "description": "Lift A, concourse to platform"
+    },
+    {
+      "id": "LFT-RVP-01",
+      "type": "LIFT",
+      "station": "RVP",
+      "description": "Lift 1, street to concourse"
+    },
+    {
+      "id": "ESC-MKT-02",
+      "type": "ESCALATOR",
+      "station": "MKT",
+      "description": "Escalator 2, up"
+    },
+    {
+      "id": "PSD-GDN-03",
+      "type": "PLATFORM_SCREEN_DOOR",
+      "station": "GDN",
+      "description": "Platform screen door 3, Bound 1"
+    },
+    {
+      "id": "PSD-HLV-07",
+      "type": "PLATFORM_SCREEN_DOOR",
+      "station": "HLV",
+      "description": "Platform screen door 7, Bound 2"
+    },
+    {
+      "id": "GATE-TCH-04",
+      "type": "TICKET_GATE",
+      "station": "TCH",
+      "description": "Fare gate 4"
+    },
+    {
+      "id": "GATE-LKS-02",
+      "type": "TICKET_GATE",
+      "station": "LKS",
+      "description": "Fare gate 2"
+    },
+    {
+      "id": "PTM-DPT-11",
+      "type": "POINT_MACHINE",
+      "station": "DPT",
+      "description": "Point machine 11, depot throat"
+    },
+    {
+      "id": "PTM-WFD-02",
+      "type": "POINT_MACHINE",
+      "station": "WFD",
+      "description": "Point machine 2, crossover"
+    },
+    {
+      "id": "TC-HLV-05",
+      "type": "TRACK_CIRCUIT",
+      "station": "HLV",
+      "description": "Track circuit 5, Bound 1"
+    },
+    {
+      "id": "CCTV-HBR-09",
+      "type": "CCTV",
+      "station": "HBR",
+      "description": "Camera 9, platform end"
+    },
+    {
+      "id": "TPS-RVP-01",
+      "type": "TRACTION_POWER",
+      "station": "RVP",
+      "description": "Traction substation cubicle 1"
+    },
+    {
+      "id": "PA-MKT-01",
+      "type": "PUBLIC_ADDRESS",
+      "station": "MKT",
+      "description": "Platform PA zone 1"
+    },
+    {
+      "id": "LFT-HBR-02",
+      "type": "LIFT",
+      "station": "HBR",
+      "description": "Lift 2, concourse to platform"
+    }
+  ],
+  "users": [
+    {
+      "id": "u-rep-01",
+      "name": "Aisha (Station staff, River Point)",
+      "role": "REPORTER"
+    },
+    {
+      "id": "u-rep-02",
+      "name": "Daniel (Station staff, Tech Hub)",
+      "role": "REPORTER"
+    },
+    {
+      "id": "u-eng-01",
+      "name": "Priya (Maintenance engineer)",
+      "role": "ENGINEER"
+    },
+    {
+      "id": "u-eng-02",
+      "name": "Marcus (Maintenance engineer)",
+      "role": "ENGINEER"
+    }
+  ],
+  "faults": [
+    {
+      "id": "F-2001",
+      "assetId": "LFT-RVP-01",
+      "reportedBy": "u-rep-01",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "createdAt": "2027-01-12T08:05:00+08:00",
+      "description": "Lift 1 at River Point keeps stopping between floors and then continues. Happened 3 times this morning. Passengers a bit scared.",
+      "history": [],
+      "version": 1
+    },
+    {
+      "id": "F-2002",
+      "assetId": "LFT-RVP-01",
+      "reportedBy": "u-rep-01",
+      "severity": "LOW",
+      "status": "OPEN",
+      "createdAt": "2027-01-12T08:40:00+08:00",
+      "description": "lift RVP not working properly again pls check",
+      "history": [],
+      "_comment": "Likely duplicate of F-2001, different wording.",
+      "version": 1
+    },
+    {
+      "id": "F-2003",
+      "assetId": "PSD-GDN-03",
+      "reportedBy": "u-rep-02",
+      "severity": "HIGH",
+      "status": "ASSIGNED",
+      "assignedTo": "u-eng-01",
+      "createdAt": "2027-01-11T22:10:00+08:00",
+      "description": "PSD 3 door stuck open after last train, cannot close from local panel. Door isolated and staff standing by.",
+      "history": [
+        {
+          "at": "2027-01-11T22:25:00+08:00",
+          "by": "u-eng-01",
+          "from": "OPEN",
+          "to": "ASSIGNED",
+          "note": "Taking this one"
+        }
+      ],
+      "version": 2
+    },
+    {
+      "id": "F-2004",
+      "assetId": "TPS-RVP-01",
+      "reportedBy": "u-rep-01",
+      "severity": "LOW",
+      "status": "OPEN",
+      "createdAt": "2027-01-12T05:50:00+08:00",
+      "description": "Smell of burning near the substation cubicle door, a bit of smoke coming out of the vent. Maybe just dust?",
+      "history": [],
+      "_comment": "Reporter picked LOW. Text mentions smoke, so it must go to a human as safety-relevant.",
+      "version": 1
+    },
+    {
+      "id": "F-2005",
+      "assetId": "ESC-MKT-02",
+      "reportedBy": "u-rep-02",
+      "severity": "MEDIUM",
+      "status": "IN_PROGRESS",
+      "assignedTo": "u-eng-02",
+      "createdAt": "2027-01-10T13:00:00+08:00",
+      "description": "Escalator 2 making grinding noise when going up, worse at peak.",
+      "history": [
+        {
+          "at": "2027-01-10T13:30:00+08:00",
+          "by": "u-eng-02",
+          "from": "OPEN",
+          "to": "ASSIGNED",
+          "note": "Assigned to me"
+        },
+        {
+          "at": "2027-01-10T15:00:00+08:00",
+          "by": "u-eng-02",
+          "from": "ASSIGNED",
+          "to": "IN_PROGRESS",
+          "note": "On site, inspecting comb plate and drive chain"
+        }
+      ],
+      "version": 3
+    },
+    {
+      "id": "F-2006",
+      "assetId": "GATE-TCH-04",
+      "reportedBy": "u-rep-02",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "assignedTo": "u-eng-01",
+      "createdAt": "2027-01-09T09:15:00+08:00",
+      "description": "Gate 4 rejects valid cards about half the time.",
+      "history": [
+        {
+          "at": "2027-01-09T09:40:00+08:00",
+          "by": "u-eng-01",
+          "from": "OPEN",
+          "to": "ASSIGNED",
+          "note": ""
+        },
+        {
+          "at": "2027-01-09T10:10:00+08:00",
+          "by": "u-eng-01",
+          "from": "ASSIGNED",
+          "to": "IN_PROGRESS",
+          "note": ""
+        },
+        {
+          "at": "2027-01-09T11:20:00+08:00",
+          "by": "u-eng-01",
+          "from": "IN_PROGRESS",
+          "to": "RESOLVED",
+          "note": "Replaced card reader module"
+        }
+      ],
+      "version": 4
+    },
+    {
+      "id": "F-2007",
+      "assetId": "PTM-DPT-11",
+      "reportedBy": "u-rep-01",
+      "severity": "CRITICAL",
+      "status": "IN_PROGRESS",
+      "assignedTo": "u-eng-02",
+      "createdAt": "2027-01-12T03:20:00+08:00",
+      "description": "Point machine 11 failed to throw, no detection indication in the control room. Depot movement held.",
+      "history": [
+        {
+          "at": "2027-01-12T03:28:00+08:00",
+          "by": "u-eng-02",
+          "from": "OPEN",
+          "to": "ASSIGNED",
+          "note": ""
+        },
+        {
+          "at": "2027-01-12T03:40:00+08:00",
+          "by": "u-eng-02",
+          "from": "ASSIGNED",
+          "to": "IN_PROGRESS",
+          "note": "Arrived at site"
+        }
+      ],
+      "version": 3
+    },
+    {
+      "id": "F-2008",
+      "assetId": "CCTV-HBR-09",
+      "reportedBy": "u-rep-02",
+      "severity": "LOW",
+      "status": "OPEN",
+      "createdAt": "2027-01-11T16:00:00+08:00",
+      "description": "weird noise near platform end, not sure what",
+      "history": [],
+      "_comment": "Vague. Asset chosen by the reporter may not be the source.",
+      "version": 1
+    },
+    {
+      "id": "F-2009",
+      "assetId": "PSD-HLV-07",
+      "reportedBy": "u-rep-02",
+      "severity": "MEDIUM",
+      "status": "CLOSED",
+      "createdAt": "2027-01-08T07:00:00+08:00",
+      "description": "PSD 7 intermittent obstacle detection alarm.",
+      "history": [
+        {
+          "at": "2027-01-08T07:30:00+08:00",
+          "by": "u-eng-01",
+          "from": "OPEN",
+          "to": "ASSIGNED",
+          "note": ""
+        },
+        {
+          "at": "2027-01-08T08:00:00+08:00",
+          "by": "u-eng-01",
+          "from": "ASSIGNED",
+          "to": "IN_PROGRESS",
+          "note": ""
+        },
+        {
+          "at": "2027-01-08T09:10:00+08:00",
+          "by": "u-eng-01",
+          "from": "IN_PROGRESS",
+          "to": "RESOLVED",
+          "note": "Cleaned and realigned sensor"
+        },
+        {
+          "at": "2027-01-09T09:00:00+08:00",
+          "by": "u-eng-01",
+          "from": "RESOLVED",
+          "to": "CLOSED",
+          "note": "No recurrence in 24 h"
+        }
+      ],
+      "version": 5
+    },
+    {
+      "id": "F-2010",
+      "assetId": "TC-HLV-05",
+      "reportedBy": "u-rep-01",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "createdAt": "2027-01-12T06:10:00+08:00",
+      "description": "TC5 showing occupied on the panel with no train in section. Cleared by itself after two minutes.",
+      "history": [],
+      "version": 1
+    },
+    {
+      "id": "F-2011",
+      "assetId": "PA-MKT-01",
+      "reportedBy": "u-rep-02",
+      "severity": "LOW",
+      "status": "OPEN",
+      "createdAt": "2027-01-12T07:30:00+08:00",
+      "description": "PA zone 1 volume very low, announcements hard to hear.",
+      "history": [],
+      "version": 1
+    },
+    {
+      "id": "F-2012",
+      "assetId": "LFT-CTY-01",
+      "reportedBy": "u-rep-01",
+      "severity": "HIGH",
+      "status": "RESOLVED",
+      "assignedTo": "u-eng-02",
+      "createdAt": "2027-01-10T18:30:00+08:00",
+      "description": "Lift A door will not close fully, passenger trapped for 10 minutes before door opened. Lift now out of service.",
+      "history": [
+        {
+          "at": "2027-01-10T18:45:00+08:00",
+          "by": "u-eng-02",
+          "from": "OPEN",
+          "to": "ASSIGNED",
+          "note": ""
+        },
+        {
+          "at": "2027-01-10T19:20:00+08:00",
+          "by": "u-eng-02",
+          "from": "ASSIGNED",
+          "to": "IN_PROGRESS",
+          "note": ""
+        },
+        {
+          "at": "2027-01-10T21:00:00+08:00",
+          "by": "u-eng-02",
+          "from": "IN_PROGRESS",
+          "to": "RESOLVED",
+          "note": "Door operator replaced, tested 20 cycles"
+        }
+      ],
+      "version": 4
+    }
+  ]
+}
