@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from './client';
 import type { Asset, FaultDetail, FaultPage, Me, Severity, Station, Status } from './types';
 
@@ -56,5 +56,23 @@ export function useMe() {
   return useQuery({
     queryKey: ['me'],
     queryFn: () => apiFetch<Me>('/me'),
+  });
+}
+
+export interface CreateFaultInput {
+  assetId: string;
+  severity: Severity;
+  description: string;
+}
+
+export function useCreateFault() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreateFaultInput) =>
+      apiFetch<FaultDetail>('/faults', { method: 'POST', body: input }),
+    onSuccess: async (detail) => {
+      queryClient.setQueryData(['fault', detail.fault.id], detail);
+      await queryClient.invalidateQueries({ queryKey: ['faults'] });
+    },
   });
 }

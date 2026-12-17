@@ -67,3 +67,12 @@ table.faults.stale { opacity: 0.6; }
 .status-in_progress { background: #fff3cd; color: #7a5b00; }
 .status-resolved { background: #dcf5e7; color: #14532d; }
 .status-closed { background: #e5e7eb; color: #374151; }
+
+.form { max-width: 560px; display: flex; flex-direction: column; gap: 16px; background: var(--surface); padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 0.85rem; font-weight: 600; }
+.field [aria-invalid='true'] { border-color: #b42318; }
+.field-error { margin: 0; color: #b42318; font-size: 0.85rem; }
+.field-meta { display: flex; justify-content: space-between; }
+.counter { font-size: 0.8rem; color: var(--muted); }
+.counter.over { color: #b42318; }
