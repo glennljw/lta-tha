@@ -3,11 +3,18 @@ import { prisma } from '../db.js';
 import type { AuthUser } from '../auth/stubAuth.js';
 import {
   allowedTransitions,
+  canTransition,
   type AllowedTransition,
   type Status,
 } from '../domain/lifecycle.js';
-import { NotFoundError, ValidationError } from '../errors/AppError.js';
-import type { CreateFaultBody, ListFaultsQuery } from './faults.schemas.js';
+import {
+  ForbiddenError,
+  NotFoundError,
+  TransitionError,
+  ValidationError,
+  VersionConflictError,
+} from '../errors/AppError.js';
+import type { CreateFaultBody, ListFaultsQuery, TransitionBody } from './faults.schemas.js';
 
 /** Works with the client or with the `tx` of an interactive transaction. */
 export type Db = Prisma.TransactionClient;
@@ -171,4 +178,71 @@ export async function createFault(user: AuthUser, body: CreateFaultBody): Promis
 
     return loadFaultDetail(tx, user, fault.id);
   });
+}
+
+/**
+ * Change a fault's status. The status update and its history row commit together or not at all.
+ * Concurrency: the guard is `UPDATE ... WHERE id AND version`, so a stale `version` matches 0 rows.
+ */
+export async function changeStatus(
+  user: AuthUser,
+  id: string,
+  input: TransitionBody,
+): Promise<FaultDetail> {
+  try {
+    return await prisma.$transaction(async (tx) => {
+      const row = await tx.fault.findFirst({ where: { id, ...visibleTo(user) } });
+      if (!row) throw new NotFoundError('Fault not found');
+
+      // Fast path only: a stale client gets 409 even if the transition is no longer valid.
+      // The real guard is the WHERE clause below, which is race-free.
+      if (row.version !== input.version) throw new VersionConflictError(undefined);
+
+      const check = canTransition(
+        { status: asStatus(row.status), assignedTo: row.assignedTo },
+        input.to,
+        user,
+        input.reason,
+      );
+      if (!check.ok) {
+        throw check.code === 'FORBIDDEN' ? new ForbiddenError() : new TransitionError(check.code);
+      }
+      const { rule } = check;
+      const reason = rule.requiresReason ? input.reason?.trim() : undefined;
+      const now = new Date();
+
+      const updated = await tx.fault.updateMany({
+        where: { id, version: input.version },
+        data: {
+          status: input.to,
+          ...(rule.assignsActor && { assignedTo: user.id }),
+          ...(rule.storesCloseReason && { closeReason: reason }),
+          version: { increment: 1 },
+          updatedAt: now,
+        },
+      });
+      // 0 rows: someone else changed the fault first. Throwing rolls the transaction back.
+      if (updated.count === 0) throw new VersionConflictError(undefined);
+
+      await tx.faultHistory.create({
+        data: {
+          faultId: id,
+          version: input.version + 1,
+          fromStatus: row.status,
+          toStatus: input.to,
+          actorId: user.id,
+          note: reason ?? input.note?.trim() ?? '',
+          at: now,
+        },
+      });
+
+      return loadFaultDetail(tx, user, id);
+    });
+  } catch (err) {
+    if (err instanceof VersionConflictError) {
+      // Outside the rolled-back transaction: read the latest state for the 409 body.
+      throw new VersionConflictError(await loadFaultDetail(prisma, user, id));
+    }
+    throw err;
+  }
 }
