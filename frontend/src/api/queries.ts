@@ -1,5 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { apiFetch } from './client';
+import { ApiError, apiFetch } from './client';
 import type { Asset, FaultDetail, FaultPage, Me, Severity, Station, Status } from './types';
 
 export interface FaultFilters {
@@ -73,6 +73,35 @@ export function useCreateFault() {
     onSuccess: async (detail) => {
       queryClient.setQueryData(['fault', detail.fault.id], detail);
       await queryClient.invalidateQueries({ queryKey: ['faults'] });
+    },
+  });
+}
+
+export interface ChangeStatusInput {
+  to: Status;
+  /** The version the user last saw; the server rejects the change if it is stale. */
+  version: number;
+  note?: string;
+  reason?: string;
+}
+
+export function useChangeStatus(id: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: ChangeStatusInput) =>
+      apiFetch<FaultDetail>(`/faults/${encodeURIComponent(id)}/transitions`, {
+        method: 'POST',
+        body: input,
+      }),
+    onSuccess: async (detail) => {
+      queryClient.setQueryData(['fault', id], detail);
+      await queryClient.invalidateQueries({ queryKey: ['faults'] });
+    },
+    onError: (err) => {
+      // 409: someone else changed it first. Show their version; never retry automatically.
+      if (err instanceof ApiError && err.status === 409 && err.current) {
+        queryClient.setQueryData(['fault', id], err.current);
+      }
     },
   });
 }
