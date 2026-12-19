@@ -40,7 +40,8 @@ This is the spec. Code follows it. If something here turns out wrong, change thi
 - `faults.version` starts at 1 and goes up by 1 on every change.
 - The client sends the `version` it last saw.
 - Update: `prisma.fault.updateMany({ where: { id, version }, data: { ..., version: { increment: 1 } } })`. If `count === 0`, throw `VersionConflictError`, which rolls the transaction back. Respond **409** with the current fault, history and allowedTransitions.
-- The version check is in the WHERE clause, never compared in JavaScript beforehand. Under READ COMMITTED, the second concurrent UPDATE waits for the first one's row lock, re-checks `version = 2`, finds it is now 3, and matches 0 rows.
+- The guard is the version check in the WHERE clause. Under READ COMMITTED, the second concurrent UPDATE waits for the first one's row lock, re-checks `version = 2`, finds it is now 3, and matches 0 rows.
+- The service also compares the version in JavaScript right after reading the fault, before the lifecycle rules. This is only a fast path: a stale client gets 409 instead of a misleading 422 (e.g. NOT_ASSIGNEE because someone else now owns the fault). It cannot stop two requests that read at the same moment; only the WHERE clause does that.
 
 ### History
 - `version` on a history row = the fault's version after that change. Invariant: **fault.version = number of history rows**. Creation is history row 1 (`fromStatus` NULL, `toStatus` OPEN).
