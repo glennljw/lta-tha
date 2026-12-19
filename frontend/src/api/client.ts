@@ -3,11 +3,14 @@ import type { FaultDetail } from './types';
 const STORAGE_KEY = 'faultdesk.userId';
 export const DEFAULT_USER_ID = 'u-eng-01';
 
+let userId = localStorage.getItem(STORAGE_KEY) ?? DEFAULT_USER_ID;
+
 export function getStoredUserId(): string {
-  return localStorage.getItem(STORAGE_KEY) ?? DEFAULT_USER_ID;
+  return userId;
 }
 
 export function storeUserId(id: string): void {
+  userId = id;
   localStorage.setItem(STORAGE_KEY, id);
 }
 
